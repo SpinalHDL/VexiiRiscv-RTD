@@ -104,7 +104,8 @@ On this date (07/01/2025) the status is :
 - Hardware/Software D$ prefetch supported
 - Hardware I$ prefetch supported
 - JTAG debug supported
-- Cache-Block Management Instructions (CBM) supported (Allows software based memory coherency via flush, clean, invalidate instructions)
+- Cache-Block Management Instructions (Zicbom) supported (Allows software based 
+  memory coherency via flush, clean, invalidate instructions)
 - Hardware watchpoint supported
 - Supports AXI4 / Wishbone / Tilelink memory buses (RVA is not available in some configs, see the SoC main page)
 
@@ -113,7 +114,7 @@ Here is a diagram with 2 issue / early+late alu / 6 stages configuration (note t
 .. image:: /asset/picture/architecture_all_1.png
 
 About RISC-V
-------------------
+------------
 
 To help onboarding, here is a few thing about RISC-V :
 

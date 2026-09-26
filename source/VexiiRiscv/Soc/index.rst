@@ -1,12 +1,10 @@
 SoC
 ===
 
+There is currently 2 reference SoCs. One which is Linux capable and target Litex(a python framework to create SoC),
+as well as one which target simple micro-controller usages. They are both based on Tilelink for their memory interconnect.
 
-
-There is currently 2 reference SoCs. One which is Linux capable and target Litex (a python framework to create SoC),
-aswell as one which target simple micro-controller usages. They are both based on Tilelink for their memory interconnect.
-
-If you want to integrate VexiiRiscv in your own SoC, VexiiRiscv supports AXI4 and Wishbone interface aswell.
+If you want to integrate VexiiRiscv in your own SoC, VexiiRiscv supports AXI4 and Wishbone interface as well.
 
 Those can be enabled via :
 
@@ -32,8 +30,11 @@ Here is an example how you can specify :
 - From 0x80000000 to 0xFFFFFFFF can be cached and executed ``--region base=80000000,size=80000000,main=1,exe=1``
 - From 0x10000000 to 0x1FFFFFFF can be only be read by the uncached LSU ``--region base=10000000,size=10000000,main=0,exe=0``
 
-If you have the data cache enabled, and you want to enable software based memory coherency (data cache clean, flush, invalidate instruction),
-then you can use the ``--with-rvZcbm`` extension (``https://github.com/riscv/riscv-CMOs``).
+If you have the data cache enabled, and you want to enable software based memory 
+coherency (data cache clean, flush, invalidate instruction), then you can use the 
+``--with-rvZicbom`` extension (``https://docs.riscv.org/reference/isa/unpriv/cmo.html``).
+If you use a L2 cache, you should use ``--with-rvZicbom-llc`` to insure flush to
+the Last Level Cache to comply to CMO spec.
 
 .. toctree::
    :maxdepth: 2
